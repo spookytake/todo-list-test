@@ -1,4 +1,8 @@
+import { useEffect, useRef, useState } from 'react';
 import type { Todo } from '../types';
+
+// Должно совпадать с длительностью анимации .todo--leaving в index.css.
+const LEAVE_MS = 260;
 
 interface TodoItemProps {
   todo: Todo;
@@ -10,8 +14,40 @@ interface TodoItemProps {
 export function TodoItem({ todo, index, onToggle, onDelete }: TodoItemProps) {
   const number = String(index + 1).padStart(2, '0');
 
+  // «Уходящая» задача: ещё в списке, но уже проигрывает глитч.
+  const [leaving, setLeaving] = useState(false);
+  const timer = useRef<number | undefined>(undefined);
+
+  // Если компонент убрали раньше, чем сработал таймер, таймер отменяем.
+  useEffect(() => () => window.clearTimeout(timer.current), []);
+
+  function handleDelete() {
+    if (leaving) return; // повторный клик во время анимации игнорируем
+
+    const reduceMotion = window.matchMedia(
+      '(prefers-reduced-motion: reduce)',
+    ).matches;
+
+    // Кто просил меньше анимаций — удаляем сразу, без глитча.
+    if (reduceMotion) {
+      onDelete(todo.id);
+      return;
+    }
+
+    setLeaving(true);
+    timer.current = window.setTimeout(() => onDelete(todo.id), LEAVE_MS);
+  }
+
+  const className = [
+    'todo',
+    todo.done && 'todo--done',
+    leaving && 'todo--leaving',
+  ]
+    .filter(Boolean)
+    .join(' ');
+
   return (
-    <li className={todo.done ? 'todo todo--done' : 'todo'}>
+    <li className={className}>
       <button
         type="button"
         className="todo__toggle"
@@ -31,7 +67,7 @@ export function TodoItem({ todo, index, onToggle, onDelete }: TodoItemProps) {
         type="button"
         className="todo__delete"
         aria-label={`Delete task: ${todo.text}`}
-        onClick={() => onDelete(todo.id)}
+        onClick={handleDelete}
       >
         ×
       </button>

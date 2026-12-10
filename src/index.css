@@ -24,6 +24,26 @@ body {
   line-height: 1.6;
 }
 
+/* Зерно плёнки: шум из SVG поверх страницы. Клики пропускает насквозь. */
+body::after {
+  content: '';
+  position: fixed;
+  inset: -50%;
+  z-index: 10;
+  pointer-events: none;
+  opacity: 0.07;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .91 0 0 0 0 .89 0 0 0 0 .83 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation: grain 0.9s steps(1) infinite;
+}
+
+@keyframes grain {
+  0% { transform: translate(0, 0); }
+  20% { transform: translate(-3%, 2%); }
+  40% { transform: translate(2%, -4%); }
+  60% { transform: translate(-4%, -1%); }
+  80% { transform: translate(3%, 3%); }
+}
+
 button,
 input {
   font: inherit;
@@ -178,14 +198,25 @@ input {
 .todo__text {
   min-width: 0;
   overflow-wrap: anywhere;
-  transition: color 0.15s;
+  transition: color 0.8s ease, opacity 0.8s ease;
 }
 
 .todo--done .todo__text {
   color: var(--text-dim);
+  opacity: 0.7;
   text-decoration-line: line-through;
   text-decoration-color: var(--accent);
   text-decoration-thickness: 2px;
+  /* «Плывёт, как кассета»: один раз качнулась и замерла. */
+  animation: drift 1.1s ease-out 1;
+}
+
+@keyframes drift {
+  0% { transform: translateX(0); opacity: 1; }
+  15% { transform: translateX(3px) skewX(-4deg); }
+  35% { transform: translateX(-2px) skewX(3deg); }
+  60% { transform: translateX(1px) skewX(-1deg); }
+  100% { transform: translateX(0); opacity: 0.7; }
 }
 
 .todo--done .todo__number {
@@ -206,6 +237,20 @@ input {
 
 .todo__delete:hover {
   color: var(--accent);
+}
+
+/* Удаление: короткий глитч (красная и кремовая тени), затем задача пропадает. */
+.todo--leaving {
+  pointer-events: none;
+  animation: glitch 0.26s steps(1) forwards;
+}
+
+@keyframes glitch {
+  0% { transform: translateX(-6px); text-shadow: 3px 0 var(--accent), -3px 0 var(--text-dim); opacity: 1; }
+  25% { transform: translateX(8px) skewX(-8deg); text-shadow: -3px 0 var(--accent), 3px 0 var(--text-dim); clip-path: inset(0 0 55% 0); }
+  50% { transform: translateX(-4px); text-shadow: 2px 0 var(--accent); clip-path: inset(45% 0 0 0); opacity: 0.8; }
+  75% { transform: translateX(5px) skewX(6deg); clip-path: inset(0 0 20% 0); opacity: 0.5; }
+  100% { transform: translateX(0); opacity: 0; }
 }
 
 /* ---------- Empty state ---------- */
@@ -256,5 +301,11 @@ input {
   *::before,
   *::after {
     transition: none !important;
+    animation: none !important;
+  }
+
+  /* Выполненная задача остаётся блёклой и без анимации. */
+  .todo--done .todo__text {
+    opacity: 0.7;
   }
 }
