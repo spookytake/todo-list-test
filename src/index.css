@@ -1,0 +1,260 @@
+:root {
+  --bg: #0d0e10;
+  --text: #e8e2d4;
+  --text-dim: #8a867d;
+  --accent: #c0463e;
+  --line: rgba(232, 226, 212, 0.18);
+  --font-serif: 'Noto Serif JP', 'Noto Serif', Georgia, 'Times New Roman', serif;
+  color-scheme: dark;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-serif);
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+button,
+input {
+  font: inherit;
+  color: inherit;
+  border-radius: 0;
+}
+
+:focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: 2px;
+}
+
+.app {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 2.5rem 1.25rem 4rem;
+}
+
+/* ---------- Header ---------- */
+
+.header {
+  margin-bottom: 2.5rem;
+}
+
+.header__eyebrow {
+  margin: 0 0 0.75rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+}
+
+/* Ширина 125% + scaleX(.8) = ровно 100% после сжатия по горизонтали. */
+.header__title {
+  width: 125%;
+  margin: 0;
+  font-size: clamp(2.25rem, 10vw, 3.75rem);
+  font-weight: 900;
+  line-height: 1.05;
+  text-transform: uppercase;
+  text-wrap: balance;
+  transform: scaleX(0.8);
+  transform-origin: 0 50%;
+}
+
+/* ---------- Input ---------- */
+
+.add__row {
+  display: flex;
+  gap: 0.75rem;
+}
+
+.add__input {
+  flex: 1;
+  min-width: 0;
+  padding: 0.75rem 0;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--text);
+  font-size: 1rem; /* 16px: iOS не приближает страницу при фокусе */
+  appearance: none;
+}
+
+.add__input::placeholder {
+  color: var(--text-dim);
+  opacity: 1;
+}
+
+.add__input[aria-invalid='true'] {
+  border-bottom-color: var(--accent);
+}
+
+.add__button {
+  padding: 0 1.25rem;
+  background: transparent;
+  border: 1px solid var(--accent);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  cursor: pointer;
+  transition: background-color 0.15s;
+}
+
+.add__button:hover {
+  background: var(--accent);
+}
+
+/* Место под ошибку зарезервировано, чтобы список не прыгал. */
+.add__feedback {
+  min-height: 2.25rem;
+  padding-top: 0.5rem;
+}
+
+.error {
+  margin: 0;
+  padding-left: 0.6rem;
+  border-left: 2px solid var(--accent);
+  font-size: 0.875rem;
+}
+
+/* ---------- Counter ---------- */
+
+.status {
+  margin: 1rem 0 0.75rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+}
+
+/* ---------- List ---------- */
+
+.list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--line);
+}
+
+.todo {
+  display: flex;
+  align-items: stretch;
+  border-bottom: 1px solid var(--line);
+}
+
+.todo__toggle {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: baseline;
+  gap: 1rem;
+  padding: 0.9rem 0;
+  background: none;
+  border: 0;
+  text-align: left;
+  cursor: pointer;
+}
+
+.todo__toggle:focus-visible,
+.todo__delete:focus-visible {
+  outline-offset: -2px;
+}
+
+.todo__number {
+  flex: none;
+  min-width: 2.25rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--accent);
+}
+
+.todo__text {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  transition: color 0.15s;
+}
+
+.todo--done .todo__text {
+  color: var(--text-dim);
+  text-decoration-line: line-through;
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 2px;
+}
+
+.todo--done .todo__number {
+  color: var(--text-dim);
+}
+
+.todo__delete {
+  flex: none;
+  width: 2.75rem;
+  background: none;
+  border: 0;
+  font-size: 1.5rem;
+  line-height: 1;
+  color: var(--text-dim);
+  cursor: pointer;
+  transition: color 0.15s;
+}
+
+.todo__delete:hover {
+  color: var(--accent);
+}
+
+/* ---------- Empty state ---------- */
+
+.empty {
+  padding: 2.5rem 0 2rem;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+/* Тот же приём, что и у заголовка: ширина 125% + scaleX(.8). */
+.empty__title {
+  width: 125%;
+  margin: 0;
+  font-size: clamp(1.75rem, 7vw, 2.75rem);
+  font-weight: 900;
+  line-height: 1.1;
+  text-wrap: balance;
+  transform: scaleX(0.8);
+  transform-origin: 0 50%;
+}
+
+.empty__text {
+  margin: 0.75rem 0 0;
+  color: var(--text-dim);
+}
+
+/* Декор: «оставшиеся задачи» по-японски, с короткой красной чертой. */
+.empty__jp {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 1.75rem 0 0;
+  font-size: 0.75rem;
+  letter-spacing: 0.4em;
+  color: var(--text-dim);
+}
+
+.empty__jp::before {
+  content: '';
+  width: 2rem;
+  height: 2px;
+  background: var(--accent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+  }
+}
