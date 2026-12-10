@@ -10,6 +10,8 @@
 ![Vite](https://img.shields.io/badge/Vite-5-c0463e?style=flat-square&labelColor=0d0e10)
 ![Dependencies](https://img.shields.io/badge/runtime_deps-2-c0463e?style=flat-square&labelColor=0d0e10)
 
+**[▶ Live demo · Живая версия](https://tasks-that-remain.vercel.app)**
+
 [English](#english) · [Русский](#русский)
 
 <img src="docs/screenshot-desktop.png" alt="The Tasks That Remain: desktop view with five tasks, two of them done" width="720">
@@ -110,6 +112,15 @@ The remaining counter is not stored. It is calculated on every render: `todos.fi
 
 **Delete animation.** Clicking × only sets a local `leaving` flag, so the glitch can play. The real removal from state happens 260 ms later, from a `setTimeout` that is cleaned up if the component unmounts first.
 
+### Built with AI
+
+This was a test assignment where using AI was expected, so here is the short version. I wrote a structured prompt (stack, exact feature list, colours, file structure, working rules), asked for a plan before code, ran and reviewed the result myself, and kept the scope strictly to the given list.
+
+- **AI tools:** Claude (claude.ai chat) for the code, review and explanations; headless Chromium + Playwright (run by the assistant, not in this repo) for browser checks; Vercel, connected to Claude via MCP, for the deployment.
+- **My part:** the spec and the scope decisions, running and debugging locally, reviewing the code, understanding it well enough to explain it, and the final call on what ships.
+
+The full story, my review checklist and the exact prompt: **[docs/AI-WORKFLOW.md](docs/AI-WORKFLOW.md)**.
+
 ### Tech stack
 
 React 18 · TypeScript (strict) · Vite 5 · plain CSS. Font: [Noto Serif JP](https://fonts.google.com/noto/specimen/Noto+Serif+JP) (SIL Open Font License) loaded from Google Fonts.
@@ -196,6 +207,15 @@ src/
 **Сохранение.** В `useState(loadTodos)` передана сама функция (без скобок), поэтому React вызывает её ровно один раз, при первом рендере, и берёт результат как начальное состояние. Дальше `useEffect` с зависимостью `[todos]` после каждого изменения записывает список обратно через `JSON.stringify`. `loadTodos` обёрнута в `try/catch` и возвращает `[]`, если данных нет, JSON битый или в хранилище лежит не массив. Элементы неправильной формы отфильтровываются.
 
 **Анимация удаления.** Клик по × лишь ставит локальный флаг `leaving`, чтобы успел сыграть глитч. Из state задача удаляется на 260 мс позже, через `setTimeout`, который отменяется, если компонент успели убрать раньше.
+
+### Сделано с помощью ИИ
+
+Это тестовое задание, где использование ИИ было частью условия, поэтому коротко. Я написал структурированный промпт (стек, точный список функций, цвета, структура файлов, правила работы), попросил план до кода, сам запускал и проверял результат и держал объём строго в рамках заданного списка.
+
+- **ИИ-инструменты:** Claude (чат на claude.ai) для кода, ревью и объяснений; headless Chromium + Playwright (запускал ассистент, в репозитории их нет) для проверок в браузере; Vercel, подключённый к Claude через MCP, для деплоя.
+- **Моя часть:** ТЗ и решения по объёму, запуск и отладка локально, ревью кода, понимание кода настолько, чтобы объяснить его самому, и окончательное решение, что выкладывать.
+
+Полная история, мой чеклист проверки и точный промпт: **[docs/AI-WORKFLOW.md](docs/AI-WORKFLOW.md)**.
 
 ### Технологии
 
